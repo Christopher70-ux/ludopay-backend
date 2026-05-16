@@ -1,14 +1,14 @@
-const express   = require('express');
-const http      = require('http');
+const express = require('express');
+const http = require('http');
 const { Server } = require('socket.io');
-const cors      = require('cors');
-const helmet    = require('helmet');
+const cors = require('cors');
+const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 require('dotenv').config();
 
-const app    = express();
+const app = express();
 const server = http.createServer(app);
-const io     = new Server(server, {
+const io = new Server(server, {
   cors: { origin: '*', methods: ['GET', 'POST'] }
 });
 
@@ -38,14 +38,14 @@ const authLimiter = rateLimit({
 });
 
 app.use('/api/', globalLimiter);
-app.use('/api/auth/login',    authLimiter);
+app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/register', authLimiter);
 
-app.use('/api/auth',        require('./routes/auth'));
-app.use('/api/wallet',      require('./routes/wallet'));
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/wallet', require('./routes/wallet'));
 app.use('/api/tournaments', require('./routes/tournaments'));
-app.use('/api/admin',       require('./routes/admin'));
-app.use('/api/shop',        require('./routes/shop'));
+app.use('/api/admin', require('./routes/admin'));
+app.use('/api/shop', require('./routes/shop'));
 
 const { startScheduler } = require('./services/scheduler');
 startScheduler();
@@ -58,13 +58,16 @@ app.get('/health', (req, res) => {
     success: true,
     service: 'Ludopay API',
     version: '1.0.0',
-    status:  'online',
-    time:    new Date().toISOString()
+    status: 'online',
+    time: new Date().toISOString()
   });
 });
 
-app.use((req, res) => {
-  res.status(404).json({ success: false, message: 'Route introuvable.' });
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "Backend LudoPay actif"
+  });
 });
 
 app.use((err, req, res, next) => {
