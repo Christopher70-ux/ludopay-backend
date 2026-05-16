@@ -1,0 +1,4 @@
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImQ2YzZjMTI4LTczZjYtNDYzOC1hMTIzLWE1NTMwYjg0NjllNiIsInVzZXJuYW1lIjoiS29maVBybyIsImVtYWlsIjoia29maUBlbWFpbC5jb20iLCJpYXQiOjE3NzgwMTgxNzAsImV4cCI6MTc3ODYyMjk3MH0.bKBZW5njOyvFNcNhiIWEWPua24EMcYq08WBw3YYlLc8
+
+Email    : admin@ludopay.com
+Password : AdminLudopay2024!
